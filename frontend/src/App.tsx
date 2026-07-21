@@ -377,6 +377,11 @@ function AuthScreen({
       setBusy(false)
       return
     }
+    if (isRegister && (password.length < 10 || !/[A-Za-zА-Яа-я]/.test(password) || !/\d/.test(password))) {
+      setError('Пароль должен быть не короче 10 символов и содержать буквы и цифры')
+      setBusy(false)
+      return
+    }
     try {
       const data = await request<{ token: string; user: User }>(isRegister ? '/api/auth/register' : '/api/auth/login', undefined, {
         method: 'POST',
@@ -408,7 +413,7 @@ function AuthScreen({
           {!isRegister && <ButtonGroup className="role-buttons auth-role-buttons" fullWidth variant="secondary"><Button variant={role === 'candidate' ? 'primary' : 'secondary'} onPress={() => selectRole('candidate')}><UserRound size={16} /> Кандидат</Button><Button variant={role === 'employer' ? 'primary' : 'secondary'} onPress={() => selectRole('employer')}><BriefcaseBusiness size={16} /> Тимлид</Button></ButtonGroup>}
           <Form className="form-stack" onSubmit={(event) => { event.preventDefault(); void submit() }}>
             <TextField fullWidth value={email} onChange={setEmail}><Label>Почта</Label><Input required type="email" autoComplete="email" placeholder="you@example.com" /></TextField>
-            <TextField fullWidth value={password} onChange={setPassword}><Label>Пароль</Label><Input required type="password" autoComplete={isRegister ? 'new-password' : 'current-password'} placeholder="Не меньше 10 символов" /></TextField>
+            <TextField fullWidth value={password} onChange={setPassword}><Label>Пароль</Label><Input required type="password" autoComplete={isRegister ? 'new-password' : 'current-password'} placeholder="От 10 символов: буквы и цифры" /></TextField>
             {isRegister && <TextField fullWidth value={confirmPassword} onChange={setConfirmPassword}><Label>Повторите пароль</Label><Input required type="password" autoComplete="new-password" placeholder="Введите пароль ещё раз" /></TextField>}
             <Button type="submit" variant="primary" fullWidth isDisabled={busy}>{busy ? (isRegister ? 'Создаём аккаунт…' : 'Входим…') : (isRegister ? 'Создать аккаунт' : 'Открыть кабинет')} <ArrowRight size={16} /></Button>
           </Form>
