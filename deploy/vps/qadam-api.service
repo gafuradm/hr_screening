@@ -1,0 +1,21 @@
+[Unit]
+Description=Qadam FastAPI service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=qadam
+Group=qadam
+WorkingDirectory=/opt/qadam/backend
+EnvironmentFile=/etc/qadam/qadam.env
+ExecStart=/opt/qadam/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/qadam
+
+[Install]
+WantedBy=multi-user.target
