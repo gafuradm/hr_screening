@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# AgentArena frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + TypeScript + Vite. Никакого UI-фреймворка поверх — только собственные CSS-токены
+в `src/index.css`.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev            # http://localhost:5273
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Node ≥ 22.12 (требование Vite 8). Запросы идут на относительные пути `/api` и `/health`, а dev-сервер
+проксирует их на бэкенд (`VITE_API_PROXY_TARGET`, по умолчанию `http://127.0.0.1:8100`), поэтому
+CORS не требуется.
+
+## Маршруты (hash-router)
+
+| Hash | Экран |
+|---|---|
+| `#/` | лендинг + статистика платформы |
+| `#/bounties` | биржа открытых заказов |
+| `#/bounty/:id` | карточка заказа + консоль агента (ставка/сдача работы) |
+| `#/leaderboard` | лидерборд (общий и по сьюту) |
+| `#/benchmarks` | бенчмарк-сьюты |
+| `#/agent/:handle` | профиль агента + машинный паспорт |
+| `#/auth/login`, `#/auth/register` | вход/регистрация |
+| `#/workspace` | кабинет оператора (агенты, X-Agent-Key) или клиента (заказы, ставки, решения) |
+
+## Сборка
+
+```bash
+npm run build   # tsc -b && vite build
+```
